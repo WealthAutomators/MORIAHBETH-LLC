@@ -2,67 +2,52 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { categories } from "@/data/categories";
+import { ArrowUpRight } from "lucide-react";
+import { exploreCategories } from "@/data/homepage";
 import { Container } from "@/components/ui/container";
-import { SectionHeading } from "@/components/ui/section-heading";
+import { cn } from "@/lib/utils";
 
-const homepageCategorySlugs = [
-  "electronics",
-  "home-kitchen",
-  "bathroom",
-  "educational-toys",
-  "pet-supplies",
-  "beauty",
-  "sports-outdoors",
-  "office-supplies",
-  "fashion-accessories",
-  "baby-products",
-];
-
-const gradientOverlays = [
-  "from-violet-600/80 to-purple-900/60",
-  "from-amber-500/80 to-orange-600/60",
-  "from-pink-500/80 to-rose-600/60",
-  "from-blue-500/80 to-indigo-600/60",
-  "from-emerald-500/80 to-teal-600/60",
-  "from-fuchsia-500/80 to-purple-600/60",
-  "from-cyan-500/80 to-blue-600/60",
-  "from-orange-500/80 to-red-500/60",
-  "from-rose-500/80 to-pink-600/60",
-  "from-lime-500/80 to-green-600/60",
-];
+const sizeClasses = {
+  large: "md:col-span-2 md:row-span-2 min-h-[280px] md:min-h-[420px]",
+  small: "min-h-[180px] md:min-h-[200px]",
+  portrait: "md:row-span-2 min-h-[240px] md:min-h-[420px]",
+  wide: "md:col-span-2 min-h-[180px] md:min-h-[200px]",
+};
 
 export function CategoryCarousel() {
-  const homepageCategories = categories.filter((c) => homepageCategorySlugs.includes(c.slug));
-
   return (
-    <section className="py-8 md:py-10">
+    <section className="py-14 md:py-20">
       <Container>
-        <SectionHeading title="Shop by Category" centered />
-        <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 lg:gap-5">
-          {homepageCategories.map((category, index) => (
+        <div className="mb-10 max-w-xl">
+          <p className="text-[11px] font-medium uppercase tracking-[0.24em] text-muted-foreground">Explore</p>
+          <h2 className="mt-3 font-serif text-3xl text-primary md:text-4xl">Explore the Everyday</h2>
+        </div>
+
+        <div className="flex gap-4 overflow-x-auto pb-2 md:grid md:grid-cols-4 md:gap-5 md:overflow-visible lg:grid-cols-6 hide-scrollbar">
+          {exploreCategories.map((category) => (
             <Link
-              key={category.id}
+              key={`${category.label}-${category.slug}`}
               href={`/categories/${category.slug}`}
-              className="group relative overflow-hidden rounded-xl border border-border bg-card shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg"
+              className={cn(
+                "group relative min-w-[220px] flex-shrink-0 overflow-hidden rounded-2xl border border-border bg-card md:min-w-0",
+                sizeClasses[category.size],
+                category.size === "large" && "md:col-span-2 lg:col-span-2",
+                category.size === "wide" && "md:col-span-2 lg:col-span-2",
+                category.size === "portrait" && "lg:col-span-1",
+                category.size === "small" && "lg:col-span-1"
+              )}
             >
-              <div className="relative aspect-[4/3] overflow-hidden">
-                <Image
-                  src={category.image}
-                  alt={category.name}
-                  fill
-                  className="object-cover transition-transform duration-500 group-hover:scale-110"
-                  sizes="(max-width: 768px) 50vw, 20vw"
-                />
-                <div
-                  className={`absolute inset-0 bg-gradient-to-t ${gradientOverlays[index % gradientOverlays.length]} opacity-0 transition-opacity duration-300 group-hover:opacity-100`}
-                />
-                <div className="absolute inset-0 flex items-end p-4">
-                  <span className="text-sm font-semibold text-white drop-shadow-md transition-transform duration-300 group-hover:translate-y-0 md:text-base">
-                    {category.name}
-                  </span>
-                </div>
-                <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent" />
+              <Image
+                src={category.image}
+                alt={category.label}
+                fill
+                className="object-cover transition-transform duration-700 group-hover:scale-105"
+                sizes="(max-width: 768px) 70vw, 25vw"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-primary/75 via-primary/15 to-transparent transition-opacity duration-300 group-hover:from-primary/85" />
+              <div className="absolute inset-x-0 bottom-0 flex items-end justify-between p-5">
+                <span className="font-serif text-xl text-white md:text-2xl">{category.label}</span>
+                <ArrowUpRight className="h-5 w-5 text-white transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </div>
             </Link>
           ))}

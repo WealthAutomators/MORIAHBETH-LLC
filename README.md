@@ -1,100 +1,35 @@
-# AAM Partners LLC
+# MORIAHBETH LLC
 
-A production-quality, reusable ecommerce storefront template built with Next.js App Router, TypeScript, and Tailwind CSS.
+Soft modern boutique marketplace storefront built on the shared ecommerce engine.
 
-This is the master template for AAM Partners LLC — a general marketplace selling electronics, home essentials, beauty, toys, pet supplies, and more. Duplicate this repository and swap brand assets, colors, and data to launch new stores without rewriting components.
+## Brand
 
-## Tech Stack
+- Company: MORIAHBETH LLC
+- Aesthetic: Soft modern / art-directed boutique marketplace
+- Palette: Deep Plum `#302A35`, Dusty Mauve `#C6A6B8`, Muted Coral `#D9826B`, Soft Sand `#F7F4F1`
 
-- **Next.js 15** (App Router)
-- **TypeScript**
-- **Tailwind CSS v4**
-- **shadcn/ui** (Radix primitives)
-- **Lucide Icons**
-- **Framer Motion** (subtle animations)
-- **Embla Carousel**
-- **React Context** (cart, wishlist, recently viewed)
-- **localStorage** persistence (no backend)
-
-## Getting Started
+## Development
 
 ```bash
 npm install
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000).
+## Key data files
 
-```bash
-npm run build   # Production build
-npm run start   # Start production server
-```
-
-## Customizing for a New Store
-
-To rebrand this template for a new store, edit **only** these files:
-
-| What to change | Where |
-|---|---|
-| Company name, contact, social | `data/company.ts` |
-| Brand colors | `styles/theme.ts` + `app/globals.css` |
-| Navigation & footer links | `data/navigation.ts` |
-| Categories | `data/categories.ts` |
-| Products | `data/products.ts` |
+| Purpose | File |
+| --- | --- |
+| Company / brand | `data/company.ts` |
 | Homepage content | `data/homepage.ts` |
+| Navigation / footer | `data/navigation.ts` |
+| Products | `data/products.ts` |
+| Categories | `data/categories.ts` |
 | Testimonials | `data/testimonials.ts` |
-| Logo | `public/logo/` |
-| Hero images | `public/hero/` |
-| Banners | `public/banners/` |
-| Category images | `public/categories/` |
-| Product images | `public/products/` |
+| Policies | `data/policies.ts` |
+| Theme tokens | `styles/theme.ts`, `app/globals.css` |
 
-Regenerate placeholder SVGs after changing products:
+## Notes
 
-```bash
-node scripts/generate-images.mjs
-```
-
-## Project Structure
-
-```
-app/                  # Next.js pages (App Router)
-components/
-  navbar/             # Sticky navigation with search
-  footer/             # Four-column footer
-  homepage/           # Homepage sections
-  product/            # Product cards, gallery, quick view
-  cart/               # Cart page
-  checkout/           # Checkout flow
-  shop/               # Shop with filters
-  ui/                 # Reusable UI primitives
-data/                 # All store content (JSON-like TS files)
-lib/                  # Utilities and constants
-hooks/                # Custom React hooks
-context/              # Cart, wishlist, recently viewed
-public/               # Static assets
-styles/               # Theme color tokens
-types/                # TypeScript interfaces
-```
-
-## Features
-
-- Full homepage with 12 sections (hero, categories, deals, best sellers, etc.)
-- Working cart with add/remove/quantity and localStorage persistence
-- Working wishlist with localStorage persistence
-- Live search filtering in navbar and shop page
-- Quick view modal on product cards
-- Product detail page with gallery, accordion, related products
-- Shop page with sidebar filters, sorting, and pagination
-- Checkout with order summary and payment form
-- Fully responsive (mobile, tablet, desktop)
-- 26 products across 6 categories
-
-## Checkout
-
-Use coupon code `SAVE10` on the cart page for a 10% discount.
-
-## Brand Colors
-
-- **Primary:** Royal Purple `#7C3AED`
-- **Accent:** Amber `#F59E0B`
+- Login, checkout, and payment remain demo-only.
+- No business email or address is currently provided — contact details are intentionally omitted from the UI.
+- Product imagery can be refreshed with `node scripts/download-moriahbeth-images.mjs` (Unsplash CDN, no API key in repo).

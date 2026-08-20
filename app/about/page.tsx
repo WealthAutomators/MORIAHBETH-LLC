@@ -21,34 +21,31 @@ export default function AboutPage() {
 
       <Container className="pb-16">
         <div className="grid items-center gap-10 py-12 md:grid-cols-2 lg:gap-16">
-          <div className="relative aspect-[4/3] overflow-hidden rounded-xl border border-border shadow-sm">
+          <div className="relative aspect-[4/3] overflow-hidden rounded-[1.75rem] border border-border shadow-sm">
             <Image src="/banners/about.jpg" alt={`About ${company.name}`} fill className="object-cover" sizes="50vw" />
           </div>
           <PageSection title="Our Story">
             <p>
-              AAM Partners LLC was founded with a simple mission: make online shopping easier for
-              families by bringing together quality products across every category in one trusted
-              marketplace. From electronics and home essentials to toys, beauty, and pet supplies —
-              we curate products that deliver real value.
+              {company.name} brings together practical, thoughtful and unexpected products for the
+              things people use, enjoy and rely on every day. From home and kitchen to travel,
+              wellness, family and workspace — we curate a broad marketplace with an editorial eye.
             </p>
             <p className="mt-4">
-              Based in Virginia Beach, Virginia, we work with reliable suppliers to offer competitive
-              prices without compromising on quality. Every product in our catalog is selected with
-              care, and our team is dedicated to making your shopping experience smooth from browsing
-              to checkout.
+              We focus on useful design, calm shopping experiences, and finds that feel worth keeping —
+              without turning the store into a single-category boutique.
             </p>
           </PageSection>
         </div>
 
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {[
-            { icon: ShoppingBag, title: "Wide Selection", desc: "12+ categories covering everything your home and family needs." },
-            { icon: Award, title: "Trusted Quality", desc: "Every product is carefully vetted for quality, value, and reliability." },
-            { icon: Heart, title: "Customer First", desc: "30-day returns, responsive support, and a satisfaction guarantee." },
-            { icon: Check, title: "Easy Shopping", desc: "One marketplace, one checkout — no jumping between multiple stores." },
+            { icon: ShoppingBag, title: "Broad Marketplace", desc: "Categories spanning home, tech, family, outdoors, travel and more." },
+            { icon: Award, title: "Curated Quality", desc: "Every product is selected for usefulness, design, and reliability." },
+            { icon: Heart, title: "Customer First", desc: "30-day returns and responsive support through our contact form." },
+            { icon: Check, title: "Calm Shopping", desc: "One marketplace, one checkout — less noise, more intention." },
           ].map(({ icon: Icon, title, desc }) => (
-            <div key={title} className="rounded-xl border border-border bg-card p-6 text-center shadow-sm">
-              <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-primary/10">
+            <div key={title} className="rounded-2xl border border-border bg-card p-6 text-center shadow-sm">
+              <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-secondary/50">
                 <Icon className="h-5 w-5 text-primary" />
               </div>
               <h3 className="font-semibold">{title}</h3>
@@ -57,10 +54,10 @@ export default function AboutPage() {
           ))}
         </div>
 
-        <PageSection title="What Our Customers Say" className="mt-16">
-          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
+        <PageSection title="Customer Notes" className="mt-16">
+          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
             {testimonials.map((t) => (
-              <div key={t.id} className="rounded-xl border border-border bg-card p-6 shadow-sm">
+              <div key={t.id} className="rounded-2xl border border-border bg-card p-6 shadow-sm">
                 <StarRating rating={t.rating} showCount={false} size="md" />
                 <p className="mt-4 text-sm leading-relaxed text-muted-foreground">&ldquo;{t.text}&rdquo;</p>
                 <p className="mt-4 text-sm font-medium">{t.name}</p>
@@ -71,7 +68,7 @@ export default function AboutPage() {
         </PageSection>
 
         <div className="mt-12 text-center">
-          <Button asChild size="lg">
+          <Button asChild size="lg" className="rounded-xl">
             <Link href="/shop">Shop Our Collection</Link>
           </Button>
         </div>

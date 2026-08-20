@@ -5,10 +5,11 @@ import { fileURLToPath } from "url";
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 const colors = {
-  primary: "#7C3AED",
-  accent: "#F59E0B",
-  light: "#FAFAFA",
-  gray: "#E5E7EB",
+  primary: "#302A35",
+  accent: "#D9826B",
+  secondary: "#C6A6B8",
+  light: "#F7F4F1",
+  gray: "#E3DDD9",
   white: "#FFFFFF",
 };
 
@@ -16,24 +17,17 @@ function createSvg(width, height, bg, label, sublabel = "", textColor = colors.p
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}">
   <rect width="100%" height="100%" fill="${bg}"/>
   <rect x="20" y="20" width="${width - 40}" height="${height - 40}" fill="none" stroke="${textColor}" stroke-width="1" opacity="0.15" rx="12"/>
-  <text x="50%" y="48%" dominant-baseline="middle" text-anchor="middle" fill="${textColor}" font-family="system-ui, sans-serif" font-size="${Math.min(width, height) * 0.06}" font-weight="600">${label}</text>
+  <text x="50%" y="48%" dominant-baseline="middle" text-anchor="middle" fill="${textColor}" font-family="Georgia, serif" font-size="${Math.min(width, height) * 0.06}" font-weight="600">${label}</text>
   ${sublabel ? `<text x="50%" y="58%" dominant-baseline="middle" text-anchor="middle" fill="${textColor}" font-family="system-ui, sans-serif" font-size="${Math.min(width, height) * 0.035}" opacity="0.6">${sublabel}</text>` : ""}
 </svg>`;
 }
 
 function createLogo() {
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="220" height="44" viewBox="0 0 220 44" fill="none">
-  <defs>
-    <linearGradient id="logo-mark-bg" x1="2" y1="2" x2="38" y2="42" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#8B5CF6"/>
-      <stop offset="1" stop-color="#6D28D9"/>
-    </linearGradient>
-  </defs>
-  <rect x="0" y="2" width="40" height="40" rx="10" fill="url(#logo-mark-bg)"/>
-  <rect x="6" y="30" width="28" height="3.5" rx="1.75" fill="${colors.accent}"/>
-  <text x="20" y="21" text-anchor="middle" dominant-baseline="middle" fill="${colors.white}" font-family="system-ui, sans-serif" font-size="14" font-weight="800" letter-spacing="-0.7">AAM</text>
-  <text x="50" y="19" fill="#6D28D9" font-family="system-ui, sans-serif" font-size="17" font-weight="800" letter-spacing="-0.4">AAM Partners</text>
-  <text x="50" y="34" fill="${colors.accent}" font-family="system-ui, sans-serif" font-size="10" font-weight="700" letter-spacing="2.2">LLC</text>
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="240" height="48" viewBox="0 0 240 48" fill="none">
+  <rect x="2" y="6" width="36" height="36" rx="12" fill="#302A35"/>
+  <circle cx="20" cy="24" r="8" fill="#C6A6B8"/>
+  <circle cx="24" cy="20" r="3.5" fill="#D9826B"/>
+  <text x="50" y="31" fill="#302A35" font-family="Georgia, 'Times New Roman', serif" font-size="22" letter-spacing="1.5">MORIAHBETH</text>
 </svg>`;
 }
 
@@ -50,7 +44,7 @@ fs.mkdirSync(path.join(root, "logo"), { recursive: true });
 fs.writeFileSync(path.join(root, "logo", "logo.svg"), createLogo());
 
 const heroItems = [
-  { name: "hero-1.svg", label: "Everything Your Home Needs", sub: "All in One Place", bg: "#F3E8FF" },
+  { name: "hero-1.svg", label: "Find Something Worth Keeping", sub: "The MoriahBeth Edit", bg: "#F7F4F1" },
 ];
 fs.mkdirSync(path.join(root, "hero"), { recursive: true });
 heroItems.forEach((item) => {
@@ -58,9 +52,9 @@ heroItems.forEach((item) => {
 });
 
 const bannerItems = [
-  { name: "promo-1.svg", label: "Upgrade Your Living", sub: "Shop Deals", bg: colors.primary, textColor: colors.white },
-  { name: "about.svg", label: "Shopping Made Easy", sub: "AAM Partners LLC", bg: "#F3E8FF" },
-  { name: "featured.svg", label: "Featured Products", sub: "Marketplace Favorites", bg: colors.primary, textColor: colors.white },
+  { name: "promo-1.svg", label: "Don't Miss These", sub: "Limited Finds", bg: colors.primary, textColor: colors.white },
+  { name: "about.svg", label: "A Little More Intentional", sub: "MORIAHBETH LLC", bg: "#F7F4F1" },
+  { name: "featured.svg", label: "The MoriahBeth Edit", sub: "Featured Finds", bg: colors.primary, textColor: colors.white },
 ];
 fs.mkdirSync(path.join(root, "banners"), { recursive: true });
 bannerItems.forEach((item) => {

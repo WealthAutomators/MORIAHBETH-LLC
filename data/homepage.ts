@@ -1,20 +1,113 @@
-import {
-  Feature,
-  HeroSlide,
-  PromoBanner,
-} from "@/types";
+import { Feature, HeroSlide, PromoBanner } from "@/types";
 
 export const heroSlides: HeroSlide[] = [
   {
     id: "1",
     image: "/hero/hero-1.jpg",
-    headline: "Everything Your Home Needs, All in One Place.",
-    description:
-      "Shop electronics, home essentials, toys, beauty products, kitchen accessories and more at prices you'll love.",
-    ctaText: "Shop Collection",
+    headline: "Find Something Worth Keeping.",
+    description: "Thoughtful finds for home, work, family and everyday life.",
+    ctaText: "Shop the Collection",
     ctaLink: "/shop",
-    secondaryCtaText: "Today's Deals",
-    secondaryCtaLink: "/shop?sale=true",
+    secondaryCtaText: "See What's New",
+    secondaryCtaLink: "/new-arrivals",
+  },
+];
+
+export const heroCollage = {
+  label: "The MoriahBeth Edit",
+  headline: ["Find Something", "Worth Keeping."],
+  description: "Thoughtful finds for home, work, family and everyday life.",
+  primaryCta: { text: "Shop the Collection", href: "/shop" },
+  secondaryCta: { text: "See What's New", href: "/new-arrivals" },
+  mainImage: "/hero/hero-1.jpg",
+  floatingImages: [
+    { src: "/hero/hero-float-1.jpg", alt: "Lifestyle detail", shape: "portrait" as const },
+    { src: "/hero/hero-float-2.jpg", alt: "Product vignette", shape: "square" as const },
+    { src: "/hero/hero-float-3.jpg", alt: "Home atmosphere", shape: "organic" as const },
+  ],
+};
+
+export const exploreCategories = [
+  { label: "Home", slug: "home-kitchen", image: "/categories/home-kitchen.jpg", size: "large" as const },
+  { label: "Technology", slug: "electronics", image: "/categories/electronics.jpg", size: "small" as const },
+  { label: "Kitchen", slug: "home-kitchen", image: "/banners/kitchen-mood.jpg", size: "portrait" as const },
+  { label: "Beauty", slug: "beauty", image: "/categories/beauty.jpg", size: "small" as const },
+  { label: "Workspace", slug: "office-supplies", image: "/categories/office-supplies.jpg", size: "wide" as const },
+  { label: "Family", slug: "baby-products", image: "/categories/baby-products.jpg", size: "small" as const },
+  { label: "Outdoor", slug: "sports-outdoors", image: "/categories/sports-outdoors.jpg", size: "large" as const },
+  { label: "Travel", slug: "travel", image: "/categories/travel.jpg", size: "portrait" as const },
+  { label: "Pets", slug: "pet-supplies", image: "/categories/pet-supplies.jpg", size: "small" as const },
+  { label: "Wellness", slug: "health-wellness", image: "/categories/health-wellness.jpg", size: "wide" as const },
+];
+
+export const everydayEssentials = [
+  {
+    title: "For Your Home",
+    description: "Soft textures and useful pieces that settle into daily life.",
+    image: "/banners/essential-home.jpg",
+    href: "/categories/home-kitchen",
+  },
+  {
+    title: "For Your Workspace",
+    description: "Calm desks, clearer cables, and tools that stay out of the way.",
+    image: "/banners/essential-workspace.jpg",
+    href: "/categories/office-supplies",
+  },
+  {
+    title: "For Your Family",
+    description: "Playful, practical finds for the people you share space with.",
+    image: "/banners/essential-family.jpg",
+    href: "/categories/baby-products",
+  },
+  {
+    title: "For Your Weekend",
+    description: "Outdoor-ready gear and travel pieces for slower days.",
+    image: "/banners/essential-weekend.jpg",
+    href: "/categories/sports-outdoors",
+  },
+  {
+    title: "For Your Routine",
+    description: "Small rituals for rest, care, and feeling more intentional.",
+    image: "/banners/essential-routine.jpg",
+    href: "/categories/health-wellness",
+  },
+];
+
+export const curatedCollections = [
+  {
+    title: "Slow Mornings",
+    description: "Kitchen and wellness picks for unhurried starts.",
+    image: "/banners/collection-mornings.jpg",
+    href: "/shop?search=morning",
+    layout: "tall" as const,
+  },
+  {
+    title: "Fresh Spaces",
+    description: "Home textiles and storage that reset a room.",
+    image: "/banners/collection-spaces.jpg",
+    href: "/categories/home-kitchen",
+    layout: "wide" as const,
+  },
+  {
+    title: "Better Workdays",
+    description: "Desk tools and lighting for focused hours.",
+    image: "/banners/collection-workdays.jpg",
+    href: "/categories/office-supplies",
+    layout: "square" as const,
+  },
+  {
+    title: "Weekend Mode",
+    description: "Outdoor and travel essentials for getting out.",
+    image: "/banners/collection-weekend.jpg",
+    href: "/categories/travel",
+    layout: "tall" as const,
+  },
+  {
+    title: "Little Upgrades",
+    description: "Small finds that quietly improve the everyday.",
+    image: "/banners/collection-upgrades.jpg",
+    href: "/shop",
+    layout: "wide" as const,
   },
 ];
 
@@ -22,7 +115,7 @@ export const features: Feature[] = [
   {
     id: "1",
     icon: "truck",
-    title: "Fast Shipping",
+    title: "Thoughtful Shipping",
     description: "Free shipping on orders over $75. Delivered in 3–5 business days.",
   },
   {
@@ -41,77 +134,75 @@ export const features: Feature[] = [
     id: "4",
     icon: "headphones",
     title: "Customer Support",
-    description: "Our friendly team is available Mon–Fri to help with orders and questions.",
+    description: "Reach us through the contact form — we typically respond within one business day.",
   },
   {
     id: "5",
     icon: "star",
-    title: "Trusted Quality",
-    description: "Every product is carefully selected for quality, value, and reliability.",
+    title: "Curated Quality",
+    description: "Every product is selected for usefulness, design, and everyday reliability.",
   },
 ];
 
 export const dealsEndTime = new Date(Date.now() + 1000 * 60 * 60 * 18).toISOString();
 
 export const homepageDealsSlugs = [
-  "wireless-earbuds",
-  "electric-kettle",
+  "linen-pillow-duo",
+  "insulated-day-tumbler",
   "air-fryer",
   "dog-bed",
-  "bath-towel-set",
-  "sunglasses-classic",
+  "cedar-diffuser-set",
+  "collapsible-cooler-tote",
 ] as const;
 
 export const homepageBestsellerSlugs = [
-  "wireless-earbuds",
-  "bluetooth-speaker",
+  "cast-iron-skillet",
+  "silk-sleep-mask",
   "bath-towel-set",
   "yoga-mat",
-  "kids-learning-tablet",
-  "coffee-grinder",
+  "modular-desk-tray",
+  "bamboo-cutting-boards",
   "dog-bed",
-  "electric-kettle",
+  "insulated-day-tumbler",
 ] as const;
 
 export const homepageFeaturedSlugs = [
-  "wireless-earbuds",
-  "electric-kettle",
-  "bath-towel-set",
-  "kids-learning-tablet",
-  "standing-desk-lamp",
-  "air-fryer",
-  "yoga-mat",
-  "dog-bed",
-  "coffee-grinder",
-  "bluetooth-speaker",
+  "arc-softglow-lamp",
+  "cast-iron-skillet",
+  "linen-pillow-duo",
+  "watercolor-studio-kit",
+  "modular-desk-tray",
 ] as const;
 
 export const homepageNewArrivalSlugs = [
-  "stem-robot-kit",
-  "vitamin-c-serum-set",
-  "baby-monitor",
-  "foam-roller",
+  "cast-iron-skillet",
+  "modular-desk-tray",
+  "softshell-packing-cubes",
+  "arc-softglow-lamp",
+  "pet-travel-bottle",
+  "clay-face-ritual",
+  "watercolor-studio-kit",
+  "under-sink-bin-set",
 ] as const;
 
 export const promotionalBanner: PromoBanner = {
   id: "1",
-  title: "Upgrade Your Everyday Living",
-  description:
-    "Discover premium products for every room in your home, from smart electronics to comfortable essentials, all in one place.",
+  title: "Don't Miss These.",
+  description: "A few good finds at prices worth grabbing.",
   buttonText: "Shop Deals",
   buttonLink: "/shop?sale=true",
   image: "/banners/featured.jpg",
 };
 
 export const aboutSection = {
-  title: "Shopping Made Easy.",
+  title: "A Little More Intentional.",
   description:
-    "AAM Partners LLC brings together quality products across multiple categories, helping families find everything they need in one trusted online marketplace. We focus on affordability, reliability, and a smooth shopping experience from browsing to checkout.",
+    "MoriahBeth brings together practical, thoughtful and unexpected products for the things people use, enjoy and rely on every day.",
   checklist: [
-    "Wide selection across 12+ categories",
-    "Competitive prices on everyday essentials",
-    "Fast, reliable shipping nationwide",
-    "Dedicated customer support team",
+    "A broad marketplace across home, tech, family and more",
+    "Editorial curation without the noise",
+    "Products chosen for usefulness and lasting design",
+    "A calm shopping experience from browse to checkout",
   ],
   buttonText: "Learn More About Us",
   buttonLink: "/about",
@@ -119,24 +210,23 @@ export const aboutSection = {
 };
 
 export const featuredCollection = {
-  title: "Featured Products",
-  description:
-    "Hand-picked favorites across electronics, home, beauty, and more — everything you need in one marketplace.",
+  title: "The MoriahBeth Edit",
+  description: "A rotating selection of useful, beautiful and unexpected finds.",
   bannerImage: "/banners/featured.jpg",
-  categorySlug: "electronics",
+  categorySlug: "home-kitchen",
 };
 
 export const bestSellerTabs = [
   { label: "All", slug: "all" },
-  { label: "Electronics", slug: "electronics" },
-  { label: "Home & Kitchen", slug: "home-kitchen" },
-  { label: "Beauty", slug: "beauty" },
-  { label: "Sports", slug: "sports-outdoors" },
+  { label: "Home", slug: "home-kitchen" },
+  { label: "Wellness", slug: "health-wellness" },
+  { label: "Workspace", slug: "office-supplies" },
+  { label: "Outdoors", slug: "sports-outdoors" },
 ];
 
 export const newsletter = {
-  title: "Get Exclusive Deals Before Everyone Else",
-  description: "Subscribe for discounts, new arrivals, and weekly offers.",
+  title: "Stay in the Loop.",
+  description: "New finds, fresh arrivals and occasional deals, without the noise.",
   placeholder: "Enter your email address",
   buttonText: "Subscribe",
 };
